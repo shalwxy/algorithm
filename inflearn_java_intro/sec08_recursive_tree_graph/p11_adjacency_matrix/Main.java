@@ -15,23 +15,23 @@ public class Main {
                 {4, 5},
         };
 
-        int[][] adjacencyMatrix = solution1(v, graph);
+        int[][] adjacency = solution1(v, graph);
 
-        for (int i=0; i<adjacencyMatrix.length; i++) {
-            for (int j=0; j<adjacencyMatrix[i].length; j++) {
-                System.out.print(adjacencyMatrix[i][j] + " ");
+        for (int i=0; i<adjacency.length; i++) {
+            for (int j=0; j<adjacency[i].length; j++) {
+                System.out.print(adjacency[i][j] + " ");
             }
             System.out.println();
         }
     }
 
     public static int[][] solution1(int v, int[][] graph) {
-        int[][] adjacencyMatrix = new int[v][v];
+        int[][] adjacency = new int[v][v];
         for (int i=0; i<graph.length; i++) {
             for (int j=0; j<graph[i].length; j++) {
-                adjacencyMatrix[graph[i][0]-1][graph[i][1]-1] = 1;
+                adjacency[graph[i][0]-1][graph[i][1]-1] = 1;
             }
         }
-        return adjacencyMatrix;
+        return adjacency;
     }
 }

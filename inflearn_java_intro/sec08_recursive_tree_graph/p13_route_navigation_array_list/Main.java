@@ -1,13 +1,16 @@
-package inflearn_java_intro.sec08_recursive_tree_graph.p12_route_navigation;
+package inflearn_java_intro.sec08_recursive_tree_graph.p13_route_navigation_array_list;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class Main {
     public static int n = 5;
     public static int answer = 0;
-    public static int[][] adjacencyMatrix;
+    public static List<ArrayList<Integer>> adjacency;
     public static int[] check;
 
     public static void main(String[] args) {
-        int v = 0;
+        int v = 1;
         int[][] graph = {
                 {1, 2},
                 {1, 3},
@@ -23,28 +26,29 @@ public class Main {
     }
 
     public static int solution1(int v, int[][] graph) {
-        adjacencyMatrix = new int[n][n];
-        check = new int[n];
-        for (int i=0; i<graph.length; i++) {
-            for (int j=0; j<graph[i].length; j++) {
-                adjacencyMatrix[graph[i][0]-1][graph[i][1]-1] = 1;
-            }
+        adjacency = new ArrayList<>();
+        for (int i=0; i<=n; i++) {
+            adjacency.add(new ArrayList<>());
         }
-        check[0] = 1;
-        dfs1(0);
+        check = new int[n+1];
+        for (int i=0; i<graph.length; i++) {
+            adjacency.get(graph[i][0]).add(graph[i][1]);
+        }
+        check[v] = 1;
+        dfs1(v);
         return answer;
     }
 
     public static void dfs1(int v) {
-        if (v == n-1) {
+        if (v == n) {
             answer++;
         }
         else {
-            for (int i=0; i<n; i++) {
-                if (adjacencyMatrix[v][i] == 1 && check[i] == 0) {
-                    check[i] = 1;
-                    dfs1(i);
-                    check[i] = 0;
+            for (int nv :  adjacency.get(v)) {
+                if (check[nv] == 0) {
+                    check[nv] = 1;
+                    dfs1(nv);
+                    check[nv] = 0;
                 }
             }
         }
