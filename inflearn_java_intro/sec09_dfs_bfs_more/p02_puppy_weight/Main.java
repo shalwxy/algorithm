@@ -17,7 +17,7 @@ public class Main {
     }
 
     public static void dfs1(int idx, int sum, int[] arr) {
-        if (limit <= sum) return;
+        if (limit < sum) return;
         if (idx == arr.length) {
             if (max < sum) {
                 max = sum;
