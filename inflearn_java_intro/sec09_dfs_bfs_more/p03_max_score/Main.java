@@ -24,7 +24,7 @@ public class Main {
 
     public static void dfs1(int idx, int sumScore, int sumTime, int[][] arr) {
         if (limitTime < sumTime) return;
-        if (idx == arr[0].length) {
+        if (idx == arr.length) {
             if (maxScore < sumScore) {
                 maxScore = sumScore;
             }
