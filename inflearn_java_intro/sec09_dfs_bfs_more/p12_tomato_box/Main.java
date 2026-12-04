@@ -27,18 +27,21 @@ public class Main {
                 if (i==0 || i==arrRefined.length-1 || j==0 || j==arrRefined[0].length-1) arrRefined[i][j] = -1;
             }
         }
+
+        int init = 1;
         for (int i=0; i<arr.length; i++) {
-            int init = 1;
+
             for (int j=0; j<arr[0].length; j++) {
                 init *= arrRefined[i+1][j+1] = arr[i][j];
                 if (arr[i][j] == 1) {
                     queue.offer(new Point(i+1, j+1));
                 }
             }
-            if (init != 0) {
-                return 0;
-            }
         }
+        if (init != 0) {
+            return 0;
+        }
+
         direction = new int[][]{
                 {1, 0},
                 {0, 1},
