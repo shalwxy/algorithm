@@ -23,7 +23,7 @@ public class Main {
     }
 
     public static int solution1(int[][] arr) {
-        arrRefined = new int[arr.length+2][arr.length+2];
+        arrRefined = new int[arr.length+2][arr[0].length+2];
         for (int i=0; i<arrRefined.length; i++) {
             for (int j=0; j<arrRefined[0].length; j++) {
                 if (i==0 || i==arrRefined.length-1 || j==0 || j==arrRefined[0].length-1) arrRefined[i][j] = 1;
