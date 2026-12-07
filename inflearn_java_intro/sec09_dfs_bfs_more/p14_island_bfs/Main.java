@@ -61,19 +61,17 @@ public class Main {
     }
 
     public static void bfs1(int i, int j) {
-        if (arrRefined[i][j] == 0) {
-            return;
-        }
+        arrRefined[i][j] = 0;
         queue.add(new Point(i, j));
         while (!queue.isEmpty()) {
             Point p = queue.poll();
-            arrRefined[p.x][p.y] = 0;
             for (int k=0; k<direction.length; k++) {
                 int nx = p.x + direction[k][0];
                 int ny = p.y + direction[k][1];
                 if (arrRefined[nx][ny] == 0) {
                     continue;
                 }
+                arrRefined[nx][ny] = 0;
                 queue.add(new Point(nx, ny));
             }
         }
