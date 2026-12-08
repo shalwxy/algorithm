@@ -12,6 +12,7 @@ public class Main {
                 {40, 2},
                 {60, 3},
                 {30, 3},
+                {30, 1},
         };
 
         System.out.println(solution2(arr));
