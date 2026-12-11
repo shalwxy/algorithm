@@ -46,7 +46,7 @@ public class Main {
     // 대표 원소 찾기
     public static int find2(int v) {
         if (v==unf[v]) return unf[v];
-        else return find2(unf[v]);
+        else return unf[v]= find2(unf[v]);
     }
 
     public static String solution1(int n, int[][] arr, int[][] question) { // 틀림
