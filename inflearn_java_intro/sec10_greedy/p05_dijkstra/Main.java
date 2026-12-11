@@ -24,7 +24,7 @@ public class Main {
 
         List<ArrayList<Edge>> graph = new ArrayList<>();
         for (int i=0; i<arr.length; i++) {
-            graph.add(new ArrayList<Edge>());
+            graph.add(new ArrayList<>());
             for (int j=0; j<arr[i].length; j++) {
                 if (arr[i][j] == 0) continue;
                 graph.get(i).add(new Edge(j, arr[i][j]));
